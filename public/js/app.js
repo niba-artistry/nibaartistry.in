@@ -7,6 +7,7 @@ document.documentElement.classList.add('js');
 const IST_OFFSET_MIN = 330;
 const PENDING_KEY = 'niba.pendingBooking';
 const DISMISS_KEY = 'niba.pendingDismissed';
+const isStaticSite = document.documentElement.dataset.deploymentMode === 'static';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -1965,16 +1966,86 @@ async function loadSiteData() {
   }
 }
 
+function initStaticSite() {
+  const serviceGrid = $('#services-grid');
+  if (serviceGrid) {
+    serviceGrid.innerHTML =
+      '<p class="slot-empty">For the current service menu and pricing, please <a href="https://wa.me/919876543210">message Niba on WhatsApp</a>.</p>';
+    serviceGrid.setAttribute('aria-busy', 'false');
+  }
+
+  const heroDate = $('#hero-next-date');
+  if (heroDate) heroDate.textContent = 'Enquire for your date';
+  const heroTime = $('#hero-next-time');
+  if (heroTime) heroTime.hidden = true;
+  const heroAvailability = $('#hero-availability');
+  if (heroAvailability) {
+    const label = $('.float-label', heroAvailability);
+    if (label) label.textContent = 'Availability';
+    const liveDot = $('.live-dot', heroAvailability);
+    if (liveDot) liveDot.remove();
+  }
+
+  const bookingLead = $('.booking-lede');
+  if (bookingLead) {
+    bookingLead.textContent =
+      'Online availability and booking are not available on this site. Contact Niba directly to ask about your date, services and pricing.';
+  }
+  const nextSlot = $('.next-slot-panel');
+  if (nextSlot) nextSlot.hidden = true;
+  const bookingBenefits = $('.booking-benefits');
+  if (bookingBenefits) bookingBenefits.hidden = true;
+  const bookingWidget = $('#booking-widget');
+  if (bookingWidget) {
+    bookingWidget.innerHTML = `
+      <div class="widget-head">
+        <div><p class="eyebrow">Direct enquiry</p><h3>Let's plan your look</h3></div>
+      </div>
+      <p>Message Niba to check your date and discuss the right service for your occasion.</p>
+      <a class="btn btn-gold btn-block" href="https://wa.me/919876543210?text=Hi%20Niba%2C%20I%27d%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      <a class="text-link" href="mailto:hello@nibaartistry.com">Email the studio</a>
+    `;
+  }
+
+  const contactForm = $('#contact-form');
+  if (contactForm) {
+    contactForm.innerHTML = `
+      <p>For appointments and questions, contact the studio directly.</p>
+      <div class="contact-form-actions">
+        <a class="btn btn-plum btn-lg" href="https://wa.me/919876543210" target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a class="btn btn-outline btn-lg" href="mailto:hello@nibaartistry.com">Email Niba</a>
+      </div>
+    `;
+  }
+
+  const bookingFaq = $('.faq-item .faq-answer p');
+  if (bookingFaq) {
+    bookingFaq.textContent =
+      'Online booking and payment are not available on this site. Please contact Niba directly to check availability, discuss services and arrange your appointment.';
+  }
+  const depositFaq = $$('.faq-item .faq-answer p')[3];
+  if (depositFaq) {
+    depositFaq.textContent =
+      'Appointment details, deposits and any rescheduling arrangements are confirmed directly with Niba when you enquire.';
+  }
+
+  $$('a[href="/admin"]').forEach((link) => link.remove());
+}
+
 function init() {
   initNavigation();
   initReveal();
-  bindBookingWizard();
-  bindPaymentControls();
   initDialogs();
-  initContactForm();
-  updateAddressField();
-  restorePendingOnLoad();
-  loadSiteData();
+  if (isStaticSite) {
+    initStaticSite();
+  } else {
+    bindBookingWizard();
+    bindPaymentControls();
+    initContactForm();
+    updateAddressField();
+    restorePendingOnLoad();
+    loadSiteData();
+  }
 }
 
 init();
