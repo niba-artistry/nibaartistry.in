@@ -138,6 +138,14 @@ Secrets belong only in `.env` (already git-ignored). Never put keys in HTML, Jav
 
 ---
 
+## GitHub Pages (static site)
+
+The workflow in `.github/workflows/deploy-pages.yml` publishes the contents of `public/` to GitHub Pages on every push to `main`. It copies the repository's `CNAME` file into the Pages artifact for the custom domain.
+
+GitHub Pages cannot run the Express server or SQLite database. The Pages version therefore provides the portfolio and direct WhatsApp/email enquiries only; live availability, online booking, payment processing, the contact submission form and the admin dashboard are unavailable there. Use a Node.js host for the full booking application.
+
+---
+
 ## Admin dashboard
 
 - URL: `/admin`
