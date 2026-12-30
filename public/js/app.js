@@ -1980,7 +1980,7 @@ function initStaticSite() {
         name: 'Bridesmaid Makeup',
         category: 'Wedding party',
         description: 'Polished, coordinated makeup for bridesmaids and wedding guests.',
-        image: '/assets/service-engagement.jpg'
+        image: '/assets/bridesmaid-makeup.jpg'
       },
       {
         name: 'Puberty Makeup',
