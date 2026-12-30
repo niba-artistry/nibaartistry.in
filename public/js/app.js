@@ -1587,7 +1587,7 @@ function updateWhatsAppLink(booking) {
   const link = $('#whatsapp-confirmation');
   if (!link) return;
   const text = `I've booked ${booking.serviceName} with Niba Artistry on ${booking.dateLabel} at ${booking.timeLabel} IST. Reference ${booking.reference}.`;
-  link.href = `https://wa.me/919876543210?text=${encodeURIComponent(text)}`;
+  link.href = `https://wa.me/919840480868?text=${encodeURIComponent(text)}`;
 }
 
 function toIcsStamp(date) {
@@ -1959,7 +1959,7 @@ async function loadSiteData() {
   } catch (error) {
     const grid = $('#services-grid');
     if (grid) {
-      grid.innerHTML = `<p class="slot-empty">Our services could not be loaded right now. Please refresh the page or call <a href="tel:+919876543210">+91 98765 43210</a>.</p>`;
+      grid.innerHTML = `<p class="slot-empty">Our services could not be loaded right now. Please refresh the page or call <a href="tel:+919840480868">+91 98404 80868</a>.</p>`;
       grid.setAttribute('aria-busy', 'false');
     }
     toast(error.message || 'Services could not be loaded.');
@@ -1970,7 +1970,7 @@ function initStaticSite() {
   const serviceGrid = $('#services-grid');
   if (serviceGrid) {
     serviceGrid.innerHTML =
-      '<p class="slot-empty">For the current service menu and pricing, please <a href="https://wa.me/919876543210">message Niba on WhatsApp</a>.</p>';
+      '<p class="slot-empty">For the current service menu and pricing, please <a href="https://wa.me/919840480868">message Niba on WhatsApp</a>.</p>';
     serviceGrid.setAttribute('aria-busy', 'false');
   }
 
@@ -2002,8 +2002,8 @@ function initStaticSite() {
         <div><p class="eyebrow">Direct enquiry</p><h3>Let's plan your look</h3></div>
       </div>
       <p>Message Niba to check your date and discuss the right service for your occasion.</p>
-      <a class="btn btn-gold btn-block" href="https://wa.me/919876543210?text=Hi%20Niba%2C%20I%27d%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener">Enquire on WhatsApp</a>
-      <a class="text-link" href="mailto:hello@nibaartistry.com">Email the studio</a>
+      <a class="btn btn-gold btn-block" href="https://wa.me/919840480868?text=Hi%20Niba%2C%20I%27d%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      <a class="text-link" href="mailto:nithipriya2210@gmail.com">Email the studio</a>
     `;
   }
 
@@ -2012,8 +2012,8 @@ function initStaticSite() {
     contactForm.innerHTML = `
       <p>For appointments and questions, contact the studio directly.</p>
       <div class="contact-form-actions">
-        <a class="btn btn-plum btn-lg" href="https://wa.me/919876543210" target="_blank" rel="noopener">Message on WhatsApp</a>
-        <a class="btn btn-outline btn-lg" href="mailto:hello@nibaartistry.com">Email Niba</a>
+        <a class="btn btn-plum btn-lg" href="https://wa.me/919840480868" target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a class="btn btn-outline btn-lg" href="mailto:nithipriya2210@gmail.com">Email Niba</a>
       </div>
     `;
   }
