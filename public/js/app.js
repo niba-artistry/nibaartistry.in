@@ -1969,8 +1969,67 @@ async function loadSiteData() {
 function initStaticSite() {
   const serviceGrid = $('#services-grid');
   if (serviceGrid) {
-    serviceGrid.innerHTML =
-      '<p class="slot-empty">For the current service menu and pricing, please <a href="https://wa.me/919840480868">message Niba on WhatsApp</a>.</p>';
+    const services = [
+      {
+        name: 'Bridal Makeup',
+        category: 'Bridal beauty',
+        description: 'A considered wedding-day look, tailored to you and your celebration.',
+        image: '/assets/service-bridal.jpg'
+      },
+      {
+        name: 'Bridesmaid Makeup',
+        category: 'Wedding party',
+        description: 'Polished, coordinated makeup for bridesmaids and wedding guests.',
+        image: '/assets/service-engagement.jpg'
+      },
+      {
+        name: 'Puberty Makeup',
+        category: 'Family celebrations',
+        description: 'A gentle, age-appropriate look for the ceremony and family photos.',
+        image: '/assets/service-party.jpg'
+      },
+      {
+        name: 'Baby Shower Makeup',
+        category: 'Celebrations',
+        description: 'Fresh, camera-ready makeup for a joyful day with family and friends.',
+        image: '/assets/service-engagement.jpg'
+      },
+      {
+        name: 'Hair Styling',
+        category: 'Hair artistry',
+        description: 'Occasion-ready waves, updos and finishes chosen to suit your look.',
+        image: '/assets/service-hair.jpg'
+      },
+      {
+        name: 'Saree Draping',
+        category: 'Finishing touches',
+        description: 'Neat, secure draping and finishing touches for your special occasion.',
+        image: '/assets/service-addons.jpg'
+      }
+    ];
+
+    serviceGrid.innerHTML = services
+      .map((service) => {
+        const message = encodeURIComponent(
+          `Hi Niba, I’m interested in ${service.name}. Please share more details.`
+        );
+        return `
+          <article class="service-card">
+            <div class="service-card-media">
+              <img src="${service.image}" alt="${service.name} by Niba Artistry" width="900" height="675" loading="lazy" />
+            </div>
+            <div class="service-card-body">
+              <span class="service-card-category">${service.category}</span>
+              <h3>${service.name}</h3>
+              <p class="service-card-tagline">${service.description}</p>
+              <div class="service-card-actions">
+                <a class="btn btn-gold" href="https://wa.me/919840480868?text=${message}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
     serviceGrid.setAttribute('aria-busy', 'false');
   }
 
